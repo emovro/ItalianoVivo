@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-D3302A?style=flat-square&labelColor=1F1F1F&logo=android&logoColor=white"></a>
-  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="iOS 自签安装" src="https://img.shields.io/badge/iOS-%E8%87%AA%E7%AD%BE%E5%AE%89%E8%A3%85-D3302A?style=flat-square&labelColor=1F1F1F&logo=apple&logoColor=white"></a>
-  <img alt="学习语言 9 种" src="https://img.shields.io/badge/%E5%AD%A6%E4%B9%A0%E8%AF%AD%E8%A8%80-9%20%E7%A7%8D-D3302A?style=flat-square&labelColor=1F1F1F">
-  <img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-D3302A?style=flat-square&labelColor=1F1F1F&logo=flutter&logoColor=white">
-  <a href="LICENSE"><img alt="许可证 GPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-GPL--3.0-D3302A?style=flat-square&labelColor=1F1F1F"></a>
+  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-475F8A?style=flat-square&labelColor=28354D&logo=android&logoColor=white"></a>
+  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="iOS 自签安装" src="https://img.shields.io/badge/iOS-%E8%87%AA%E7%AD%BE%E5%AE%89%E8%A3%85-475F8A?style=flat-square&labelColor=28354D&logo=apple&logoColor=white"></a>
+  <img alt="学习语言 9 种" src="https://img.shields.io/badge/%E5%AD%A6%E4%B9%A0%E8%AF%AD%E8%A8%80-9%20%E7%A7%8D-475F8A?style=flat-square&labelColor=28354D">
+  <img alt="Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-475F8A?style=flat-square&labelColor=28354D&logo=flutter&logoColor=white">
+  <a href="LICENSE"><img alt="许可证 GPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-GPL--3.0-475F8A?style=flat-square&labelColor=28354D"></a>
 </p>
 
 <br>
@@ -25,11 +25,7 @@
 <p align="center">在 GitHub Releases 下载最新版：Android 直接安装 APK；iOS 提供未签名的 IPA，需要自己签名后安装。</p>
 
 <p align="center">
-  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="从 GitHub Releases 下载" src="https://img.shields.io/badge/GitHub%20Releases-%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-D3302A?style=for-the-badge&labelColor=1F1F1F&logo=github&logoColor=white"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/emovro/ItalianoVivo/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/emovro/ItalianoVivo?style=flat-square&logo=github&label=Star&color=D3302A&labelColor=1F1F1F"></a>
+  <a href="https://github.com/emovro/ItalianoVivo/releases/latest"><img alt="从 GitHub Releases 下载" src="https://img.shields.io/badge/GitHub%20Releases-%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-475F8A?style=for-the-badge&labelColor=28354D&logo=github&logoColor=white"></a>
 </p>
 
 <p align="center">
