@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The icon's black tile, behind the speech bubble. -->
+    <color name="ic_launcher_background">#000000</color>
+    <!-- The page the app starts on. -->
+    <color name="launch_background">#FFFFFF</color>
+</resources>

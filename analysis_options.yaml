@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # The UI kit is its own package, linted by its own rules.
+    - plugins/**
+    - build/**
+    - android/**
+    - ios/**

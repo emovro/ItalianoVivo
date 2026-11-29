@@ -1,0 +1,43 @@
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/plugins/*/pubspec.lock
+**/doc/api/
+
+# What --split-debug-info writes, to read obfuscated crash stacks with
+app.*.symbols
+app.*.map.json
+
+# Built packages go to GitHub Releases, not into the repository
+*.apk
+*.aab
+*.ipa
+
+# What the Flutter tool and Swift Package Manager write while building
+**/ios/Flutter/.last_build_id
+.build/
+.swiftpm/
+migrate_working_dir/
+
+# Editors, the OS and local tools
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.claude/
+.DS_Store
+*.log
+*.swp
+
+# Android build output; android/.gitignore and ios/.gitignore keep out the
+# files the Flutter tool writes there with this machine's paths.
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/**/.cxx
+/android/**/build

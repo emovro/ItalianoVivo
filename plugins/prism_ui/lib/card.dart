@@ -1,0 +1,182 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:prism_ui/color.dart';
+import 'package:prism_ui/context.dart';
+import 'package:prism_ui/icons/icons.dart';
+import 'package:prism_ui/measure.dart';
+import 'package:prism_ui/metrics.dart';
+import 'package:prism_ui/shape.dart';
+import 'package:prism_ui/surface.dart';
+import 'package:prism_ui/theme_data.dart';
+import 'package:prism_ui/typography.dart';
+
+import 'press_surface.dart';
+import 'scaffold.dart';
+import 'text.dart';
+
+class Info {
+  final String label;
+  final Glyph? glyph;
+
+  const Info({required this.label, this.glyph});
+}
+
+class InfoHeader extends StatelessWidget {
+  final Info info;
+  final List<Widget> actions;
+
+  const InfoHeader({super.key, required this.info, List<Widget>? actions})
+    : actions = actions ?? const [];
+
+  @override
+  Widget build(BuildContext context) {
+    final actionInset = 8.mAp(context);
+    EdgeInsetsGeometry nextPadding = (baseInfoEdgeInsetsOf(context));
+    if (actions.isNotEmpty) {
+      nextPadding = nextPadding.subtract(
+        EdgeInsets.symmetric(vertical: actionInset),
+      );
+    }
+    final lineHeight = MeasureScope.of(context).cardHeaderHeight;
+    final rowHeight = info.glyph == null
+        ? lineHeight
+        : math.max(lineHeight, IconTheme.of(context).size ?? Glyph.size);
+    return Padding(
+      padding: nextPadding,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            flex: 1,
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                if (info.glyph case final glyph?) ...[
+                  GlyphIcon(
+                    glyph,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Flexible(
+                  flex: 1,
+                  child: TooltipText(
+                    text: Text(
+                      info.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.cardHeaderStyle,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          if (actions.isNotEmpty)
+            SizedBox(
+              height: rowHeight + actionInset * 2,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                spacing: appBarActionSpace,
+                children: [...actions],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+const commonCardIconSize = 20.0;
+
+/// A pressable card or grouped row. A press highlights it as iOS 27
+/// highlights a list cell.
+class Card extends StatelessWidget {
+  const Card({
+    super.key,
+    bool? isSelected,
+    this.onPressed,
+    this.shape,
+    this.statesController,
+    required this.child,
+  }) : isSelected = isSelected ?? false;
+
+  /// A selected card keeps its fill; callers mark it.
+  final bool isSelected;
+  final void Function()? onPressed;
+  final Widget child;
+  final OutlinedBorder? shape;
+  final WidgetStatesController? statesController;
+
+  static const _minimumSize = Size(64, 40);
+  static const _minimumTapTarget = 48.0;
+
+  /// The smallest a card draws, which a compact visual density shrinks.
+  static BoxConstraints minimumOf(BuildContext context) =>
+      Theme.of(context).visualDensity.effectiveConstraints(
+        BoxConstraints(
+          minWidth: _minimumSize.width,
+          minHeight: _minimumSize.height,
+        ),
+      );
+
+  /// What a visual density pads a card out by; it never shrinks one.
+  static EdgeInsets _paddingOf(BuildContext context) {
+    final adjustment = Theme.of(context).visualDensity.baseSizeAdjustment;
+    final dx = math.max(0.0, adjustment.dx);
+    final dy = math.max(0.0, adjustment.dy);
+    return EdgeInsets.fromLTRB(dx, dy, dx, dy);
+  }
+
+  static Size _tapTargetOf(ThemeData theme) {
+    if (theme.tapTargetSize != TapTargetSize.padded) {
+      return Size.zero;
+    }
+    final adjustment = theme.visualDensity.baseSizeAdjustment;
+    return Size(
+      _minimumTapTarget + adjustment.dx,
+      _minimumTapTarget + adjustment.dy,
+    );
+  }
+
+  ({Color text, Color icon}) _contentColorsOf(ColorScheme colorScheme) {
+    if (onPressed == null) {
+      final disabled = colorScheme.onSurface.opacity38;
+      return (text: disabled, icon: disabled);
+    }
+    return (text: colorScheme.onSurfaceVariant, icon: colorScheme.primary);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final level = context.raisedSurfaceLevel;
+    final content = _contentColorsOf(colorScheme);
+    return PressSurface(
+      fill: level.colorOf(colorScheme),
+      shape: shape ?? AppShape.all(AppCorner.md),
+      padding: _paddingOf(context),
+      minimum: minimumOf(context),
+      tapTarget: _tapTargetOf(theme),
+      onPressed: onPressed,
+      selected: isSelected,
+      statesController: statesController,
+      child: DefaultTextStyle(
+        style: AppTextStyle.subheadline
+            .of(context, emphasized: true)
+            .copyWith(color: content.text),
+        child: IconTheme(
+          data: IconTheme.of(
+            context,
+          ).merge(IconThemeData(color: content.icon, size: commonCardIconSize)),
+          child: SurfaceScope(level: level, child: child),
+        ),
+      ),
+    );
+  }
+}

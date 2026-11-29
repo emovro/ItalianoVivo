@@ -1,0 +1,4 @@
+dynamic_color here is adapted from the dynamic_color package of Material Foundation's flutter-packages, under the Apache License 2.0 (see LICENSE):
+https://github.com/material-foundation/flutter-packages/tree/main/packages/dynamic_color
+
+Changed: only the Android code that reads the wallpaper's colors is kept, and it returns two seed colors, for the light and the dark theme. The Material part and the other platforms are removed.

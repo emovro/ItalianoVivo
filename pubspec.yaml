@@ -1,0 +1,32 @@
+name: juanjuan
+description: 卷卷的被窝 — 背外语单词的 App（西日耳曼语和罗曼语）
+publish_to: 'none'
+version: 0.10.0+2026112701
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  collection: ^1.19.1
+  crypto: ^3.0.7
+  file_picker: ^13.4.0
+  flutter_riverpod: ^3.4.3
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.6
+  dynamic_color:
+    path: plugins/dynamic_color
+  prism_ui:
+    path: plugins/prism_ui
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Twemoji
+      fonts:
+        - asset: assets/fonts/Twemoji.Mozilla.ttf
